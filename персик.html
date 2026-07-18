@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍑 Персик — Всё о персике</title>
+    <style>
+        :root {
+            --peach: #ffb347;
+            --peach-light: #ffd9a0;
+            --peach-dark: #e8832a;
+            --peach-pink: #ff8c69;
+            --peach-soft: #fff5e6;
+            --green: #5a8a3c;
+            --green-light: #8ab56a;
+            --text: #3d2000;
+            --text-light: #7a5230;
+            --white: #ffffff;
+            --shadow: rgba(232, 131, 42, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--peach-soft);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--peach-light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--peach-dark);
+            border-radius: 4px;
+        }
+
+        /* ===== ШАПКА ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 245, 230, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--peach-light);
+            transition: box-shadow 0.3s;
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--peach-dark);
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            font-size: 2rem;
+            animation: logoSpin 4s ease-in-out infinite;
+        }
+
+        @keyframes logoSpin {
+            0%, 100% { transform: rotate(-5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.15); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: all 0.25s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            background: var(--peach);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .burger:hover {
+            background: var(--peach-light);
+        }
+
+        .burger span {
+            display: block;
+            width: 26px;
+            height: 3px;
+            background: var(--peach-dark);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 30px 60px;
+            background: linear-gradient(160deg, #fff5e6 0%, #ffe4c4 50%, #ffd9a0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        .hero-bg-circle:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            background: var(--peach-dark);
+            top: -200px;
+            right: -150px;
+            animation: float1 8s ease-in-out infinite;
+        }
+
+        .hero-bg-circle:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: var(--peach-pink);
+            bottom: -100px;
+            left: -100px;
+            animation: float2 10s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, 20px) scale(1.05); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-20px, -30px) scale(1.08); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-emoji {
+            font-size: 7rem;
+            line-height: 1;
+            margin-bottom: 24px;
+            display: block;
+            animation: heroEmoji 3s ease-in-out infinite;
+            filter: drop-shadow(0 12px 24px rgba(232,131,42,0.4));
+        }
+
+        @keyframes heroEmoji {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-18px) rotate(3deg); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            color: var(--peach-dark);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--peach-dark), var(--peach-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--peach-dark), var(--peach-pink));
+            color: white;
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px var(--shadow);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--peach-dark);
+            border: 2px solid var(--peach);
+        }
+
+        .btn-secondary:hover {
+            background: var(--peach);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            background: linear-gradient(135deg, var(--peach-dark), var(--peach-pink));
+            padding: 30px;
+        }
+
+        .stats-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item {
+            color: white;
+        }
+
+        .stat-item .number {
+            font-size: 2.4rem;
+            font-weight: 900;
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-item .label {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 6px;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 90px 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--peach-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            max-width: 60px;
+            height: 2px;
+            background: var(--peach);
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            max-width: 600px;
+            margin-bottom: 50px;
+        }
+
+        /* ===== О ПЕРСИКЕ ===== */
+        #about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            order: 1;
+        }
+
+        .about-visual {
+            order: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .peach-illustration {
+            position: relative;
+            width: 320px;
+            height: 320px;
+        }
+
+        .peach-main {
+            width: 220px;
+            height: 210px;
+            background: radial-gradient(circle at 35% 35%, #ffda7a, #ff9940, #e06020);
+            border-radius: 50% 50% 48% 52% / 50% 50% 60% 40%;
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            box-shadow: 0 20px 50px rgba(232, 131, 42, 0.45);
+        }
+
+        .peach-leaf {
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(160deg, #7dc254, #3d7a1a);
+            border-radius: 50% 5% 50% 5%;
+            position: absolute;
+            top: 0px;
+            left: 140px;
+            transform: rotate(25deg);
+            box-shadow: 0 4px 12px rgba(80, 130, 40, 0.3);
+        }
+
+        .peach-groove {
+            position: absolute;
+            width: 5px;
+            height: 130px;
+            background: linear-gradient(to bottom, transparent, rgba(200, 80, 10, 0.35), transparent);
+            border-radius: 3px;
+            top: 90px;
+            left: 155px;
+            transform: rotate(2deg);
+        }
+
+        .peach-shine {
+            width: 45px;
+            height: 30px;
+            background: rgba(255,255,255,0.45);
+            border-radius: 50%;
+            position: absolute;
+            top: 88px;
+            left: 84px;
+            transform: rotate(-25deg);
+            filter: blur(4px);
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: white;
+            border-radius: 16px;
+            padding: 12px 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .badge1 {
+            bottom: 20px;
+            left: 0;
+            animation: badgeFloat1 4s ease-in-out infinite;
+        }
+
+        .badge2 {
+            top: 30px;
+            right: 0;
+            animation: badgeFloat2 5s ease-in-out infinite;
+        }
+
+        @keyframes badgeFloat1 {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes badgeFloat2 {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        .about-facts {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .fact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 18px;
+            background: var(--peach-soft);
+            border-radius: 14px;
+            border-left: 4px solid var(--peach);
+            transition: all 0.3s;
+        }
+
+        .fact-item:hover {
+            background: var(--peach-light);
+            transform: translateX(6px);
+        }
+
+        .fact-icon {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .fact-text strong {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .fact-text span {
+            color: var(--text-light);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        /* ===== ПИТАТЕЛЬНАЯ ЦЕННОСТЬ ===== */
+        #nutrition {
+            background: var(--peach-soft);
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .nutrition-table {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+        }
+
+        .nutrition-table-header {
+            background: linear-gradient(135deg, var(--peach-dark), var(--peach-pink));
+            padding: 20px 25px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nutrition-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 25px;
+            border-bottom: 1px solid var(--peach-soft);
+            transition: background 0.2s;
+        }
+
+        .nutrition-row:last-child {
+            border-bottom: none;
+        }
+
+        .nutrition-row:hover {
+            background: var(--peach-soft);
+        }
+
+        .nutrition-row .name {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .nutrition-row .amount {
+            font-weight: 700;
+            color: var(--peach-dark);
+            font-size: 1.05rem;
+        }
+
+        .progress-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .progress-item label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .progress-item label span {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: var(--peach-light);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--peach-dark), var(--peach-pink));
+            width: 0%;
+            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ===== СОРТА ===== */
+        #varieties {
+            background: white;
+        }
+
+        .varieties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 28px;
+        }
+
+        .variety-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--peach-soft);
+            border: 2px solid transparent;
+            transition: all 0.35s;
+            cursor: pointer;
+        }
+
+        .variety-card:hover {
+            border-color: var(--peach);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px var(--shadow);
+        }
+
+        .variety-card-top {
+            padding: 40px 20px 30px;
+            text-align: center;
+            font-size: 4rem;
+        }
+
+        .variety-card-body {
+            padding: 0 22px 24px;
+        }
+
+        .variety-card h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .variety-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .variety-tag {
+            display: inline-block;
+            background: var(--peach);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        /* ===== РЕЦЕПТЫ ===== */
+        #recipes {
+            background: var(--peach-soft);
+        }
+
+        .recipe-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .recipe-tab {
+            padding: 10px 22px;
+            border-radius: 30px;
+            border: 2px solid var(--peach-light);
+            background: white;
+            color: var(--text-light);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 0.9rem;
+        }
+
+        .recipe-tab.active,
+        .recipe-tab:hover {
+            background: var(--peach-dark);
+            border-color: var(--peach-dark);
+            color: white;
+        }
+
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px var(--shadow);
+        }
+
+        .recipe-card-img {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .recipe-card-body {
+            padding: 20px;
+        }
+
+        .recipe-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+            font-size: 0.82rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .recipe-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .recipe-card h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .recipe-card p {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .difficulty {
+            display: flex;
+            gap: 3px;
+        }
+
+        .difficulty span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--peach-light);
+        }
+
+        .difficulty span.filled {
+            background: var(--peach-dark);
+        }
+
+        /* ===== ПОЛЬЗА ===== */
+        #benefits {
+            background: linear-gradient(160deg, #fff5e6 0%, #ffe4c4 100%);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 36px var(--shadow);
+        }
+
+        .benefit-icon-circle {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--peach-light), var(--peach));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 18px;
+        }
+
+        .benefit-card h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .benefit-card p {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            line-height: 1.65;
+        }
+
+        /* ===== КАЛЬКУЛЯТОР ===== */
+        #calculator {
+            background: white;
+        }
+
+        .calc-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--peach-soft);
+            border-radius: 24px;
+            padding: 40px;
+            border: 2px solid var(--peach-light);
+        }
+
+        .calc-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--text);
+        }
+
+        .calc-row {
+            margin-bottom: 24px;
+        }
+
+        .calc-row label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .calc-row input[type="range"] {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--peach-light);
+            outline: none;
+        }
+
+        .calc-row input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--peach-dark);
+            cursor: pointer;
+            box-shadow: 0 3px 8px var(--shadow);
+        }
+
+        .calc-value {
+            display: inline-block;
+            background: var(--peach-dark);
+            color: white;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-left: 8px;
+        }
+
+        .calc-result {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .calc-result h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .calc-result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .calc-result-item {
+            text-align: center;
+            padding: 12px;
+            background: var(--peach-soft);
+            border-radius: 12px;
+        }
+
+        .calc-result-item .val {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--peach-dark);
+        }
+
+        .calc-result-item .lbl {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 3px;
+        }
+
+        /* ===== СЕЗОН ===== */
+        #season {
+            background: var(--peach-soft);
+        }
+
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 8px;
+            margin-bottom: 40px;
+        }
+
+        .month-item {
+            text-align: center;
+        }
+
+        .month-name {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .month-bar {
+            height: 60px;
+            border-radius: 8px;
+            background: var(--peach-light);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .month-bar.active {
+            background: linear-gradient(180deg, var(--peach), var(--peach-dark));
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .month-bar.semi {
+            background: linear-gradient(180deg, var(--peach-light), var(--peach));
+        }
+
+        .month-bar:hover {
+            transform: scaleY(1.05);
+        }
+
+        .season-tip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .season-tip-item {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        }
+
+        .tip-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .tip-content strong {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .tip-content p {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ===== ВИКТОРИНА ===== */
+        #quiz {
+            background: white;
+        }
+
+        .quiz-wrapper {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .quiz-card {
+            background: var(--peach-soft);
+            border-radius: 20px;
+            padding: 36px;
+            border: 2px solid var(--peach-light);
+        }
+
+        .quiz-progress {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .quiz-dot {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--peach-light);
+            transition: background 0.3s;
+        }
+
+        .quiz-dot.done {
+            background: var(--peach-dark);
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            padding: 16px 20px;
+            background: white;
+            border: 2px solid var(--peach-light);
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: left;
+            transition: all 0.25s;
+            color: var(--text);
+        }
+
+        .quiz-option:hover {
+            border-color: var(--peach);
+            background: var(--peach-soft);
+            transform: translateX(6px);
+        }
+
+        .quiz-option.correct {
+            border-color: #4caf50;
+            background: #f0fff0;
+            color: #2e7d32;
+        }
+
+        .quiz-option.wrong {
+            border-color: #f44336;
+            background: #fff0f0;
+            color: #c62828;
+        }
+
+        .quiz-feedback {
+            margin-top: 20px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.good {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .quiz-feedback.bad {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+        }
+
+        .quiz-counter {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ===== ПОДПИСКА ===== */
+        #subscribe {
+            background: linear-gradient(135deg, var(--peach-dark) 0%, var(--peach-pink) 100%);
+            text-align: center;
+            padding: 80px 30px;
+        }
+
+        #subscribe h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        #subscribe p {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.1rem;
+            margin-bottom: 36px;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .subscribe-form input {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px 22px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .subscribe-form button {
+            padding: 14px 28px;
+            border-radius: 50px;
+            border: none;
+            background: var(--text);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .subscribe-form button:hover {
+            background: white;
+            color: var(--peach-dark);
+            transform: translateY(-2px);
+        }
+
+        .subscribe-msg {
+            margin-top: 16px;
+            font-weight: 700;
+            color: white;
+            min-height: 22px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--text);
+            color: rgba(255,255,255,0.7);
+            padding: 50px 30px 30px;
+        }
+
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+
+        .footer-brand .logo {
+            color: var(--peach);
+            font-size: 1.5rem;
+            margin-bottom: 14px;
+            display: flex;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.55);
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-weight: 800;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col ul a {
+            color: rgba(255,255,255,0.55);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--peach);
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* ===== КНОПКА НАВЕРХ ===== */
+        #toTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--peach-dark), var(--peach-pink));
+            color: white;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #toTop.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #toTop:hover {
+            transform: translateY(-4px);
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 900px) {
+            .about-grid,
+            .nutrition-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-visual {
+                order: -1;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .months-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+
+            .season-tip {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 245, 230, 0.98);
+                flex-direction: column;
+                padding: 20px;
+                border-bottom: 2px solid var(--peach-light);
+                gap: 4px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .hero-emoji {
+                font-size: 5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calc-result-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .months-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* ===== АНИМАЦИИ ПОЯВЛЕНИЯ ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== ШАПКА ===== -->
+<header id="header">
+    <nav>
+        <a href="#" class="logo">
+            <span>🍑</span> Персик
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">О персике</a></li>
+            <li><a href="#nutrition">Состав</a></li>
+            <li><a href="#varieties">Сорта</a></li>
+            <li><a href="#recipes">Рецепты</a></li>
+            <li><a href="#benefits">Польза</a></li>
+            <li><a href="#quiz">Викторина</a></li>
+        </ul>
+        <div class="burger" id="burger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle"></div>
+    <div class="hero-content">
+        <span class="hero-emoji">🍑</span>
+        <h1>
+            Всё о <span class="highlight">персике</span><br>в одном месте
+        </h1>
+        <p class="hero-subtitle">
+            Узнайте историю, состав, сорта и рецепты самого сладкого
+            летнего фрукта. От садовой грядки до вашего стола.
+        </p>
+        <div class="hero-buttons">
+            <a href="#about" class="btn btn-primary">🍑 Узнать больше</a>
+            <a href="#recipes" class="btn btn-secondary">📖 Рецепты</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== STATS BAR ===== -->
+<div class="stats-bar">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <span class="number" data-target="3000">0</span>
+            <div class="label">лет культивации</div>
+        </div>
+        <div class="stat-item">
+            <span class="number" data-target="700">0</span>
+            <div class="label">известных сортов</div>
+        </div>
+        <div class="stat-item">
+            <span class="number" data-target="39">0</span>
+            <div class="label">ккал в 100 г</div>
+        </div>
+        <div class="stat-item">
+            <span class="number" data-target="95">0</span>
+            <div class="label">стран-производителей</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== О ПЕРСИКЕ ===== -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text fade-in">
+                <div class="section-label">История</div>
+                <h2 class="section-title">Что такое персик?</h2>
+                <p class="section-desc">
+                    Персик обыкновенный (<em>Prunus persica</em>) — плодовое дерево
+                    родом из Китая, где его выращивают более 3000 лет. Несмотря на
+                    латинское название с корнем «persica» (персидский), родина
+                    персика именно Китай — Персия была лишь транзитной страной
+                    на пути в Европу.
+                </p>
+                <div class="about-facts">
+                    <div class="fact-item">
+                        <div class="fact-icon">🌍</div>
+                        <div class="fact-text">
+                            <strong>Происхождение</strong>
+                            <span>Китай, провинция Шэньси. Более 3000 лет назад персик
+                            впервые начали культивировать в предгорьях этого региона.</span>
+                        </div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon">🧬</div>
+                        <div class="fact-text">
+                            <strong>Семейство</strong>
+                            <span>Розоцветные (Rosaceae). Персик — ближайший родственник
+                            сливы, вишни, абрикоса и миндаля.</span>
+                        </div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon">🌡️</div>
+                        <div class="fact-text">
+                            <strong>Климат</strong>
+                            <span>Теплолюбивое дерево. Лучше всего растёт при
+                            температуре +20–30°C, требует 600–900 часов зимнего
+                            охлаждения для плодоношения.</span>
+                        </div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon">🏆</div>
+                        <div class="fact-text">
+                            <strong>Мировое производство</strong>
+                            <span>Около 25 млн тонн в год. Китай производит более
+                            половины всего мирового урожая персиков.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-visual fade-in">
+                <div class="peach-illustration">
+                    <div class="peach-leaf"></div>
+                    <div class="peach-main">
+                        <div class="peach-groove"></div>
+                        <div class="peach-shine"></div>
+                    </div>
+                    <div class="floating-badge badge1">🌿 Органик</div>
+                    <div class="floating-badge badge2">⭐ Витамин C</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ПИТАТЕЛЬНАЯ ЦЕННОСТЬ ===== -->
+<section id="nutrition">
+    <div class="container">
+        <div class="section-label">Питание</div>
+        <h2 class="section-title">Состав и питательная ценность</h2>
+        <p class="section-desc">На 100 г свежего персика (средняя величина)</p>
+
+        <div class="nutrition-grid fade-in">
+            <div class="nutrition-table">
+                <div class="nutrition-table-header">
+                    <span>Компонент</span>
+                    <span>Кол-во</span>
+                </div>
+                <div class="nutrition-row">
+                    <span class="name">⚡ Калорийность</span>
+                    <span class="amount">39 ккал</span>
+                </div>
+                <div class="nutrition-row">
+                    <span class="name">💧 Вода</span>
+                    <span class="amount">88.9 г</span>
+                </div>
+                <div class="nutrition-row">
+                    <span class="name">🍞 Углеводы</span>
+                    <span class="amount">9.54 г</span>
+                </div>
+                <div class="nutrition-row">
+                    <span class="name">🍬 Сахара</span>
+                    <span class="amount">8.39 г</span>
+                </div>
+                <div class="nutrition-row">
+                    <span class="name">🥩 Белки</span>
+                    <span class="amount">0.91 г</span>
+                </div>
+                <div class="nutrition-row">
+                    <span class="name">🧈 Жиры</span>
+                    <span class="amount">0.25 г</span>
+                </div>
+                <div class="nutrition-row">
+                    <span class="name">🌾 Клетчатка</span>
+                    <span class="amount">1.5 г</span>
+                </div>
+                <div class="nutrition-row">
+                    <span class="name">🍊 Витамин C</span>
+                    <span class="amount">6.6 мг</span>
+                </div>
+                <div class="nutrition-row">
+                    <span class="name">🅰️ Витамин A</span>
+                    <span class="amount">326 МЕ</span>
+                </div>
+                <div class="nutrition-row">
+                    <span class="name">🔬 Калий</span>
+                    <span class="amount">190 мг</span>
+                </div>
+            </div>
+
+            <div class="progress-bars">
+                <h3 style="font-size:1.1rem; margin-bottom:10px;">% суточной нормы</h3>
+
+                <div class="progress-item">
+                    <label>Витамин C <span>11%</span></label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="11"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <label>Витамин A <span>8%</span></label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="8"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <label>Калий <span>14%</span></label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="14"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <label>Клетчатка <span>6%</span></label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="6"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <label>Витамин E <span>7%</span></label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="7"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <label>Фолиевая кислота <span>4%</span></label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="4"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <label>Железо <span>3%</span></label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="3"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <label>Магний <span>3%</span></label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== СОРТА ===== -->
+<section id="varieties">
+    <div class="container">
+        <div class="section-label">Разнообразие</div>
+        <h2 class="section-title">Популярные сорта персика</h2>
+        <p class="section-desc">
+            В мире насчитывается более 700 сортов персика. Вот самые
+            известные из них.
+        </p>
+
+        <div class="varieties-grid fade-in">
+            <div class="variety-card">
+                <div class="variety-card-top">🍑</div>
+                <div class="variety-card-body">
+                    <h3>Белый персик</h3>
+                    <p>Нежная белая мякоть, сладкий вкус с едва уловимой
+                    кислинкой. Один из самых ароматных сортов. Идеален
+                    для свежего употребления.</p>
+                    <span class="variety-tag">Июль–Август</span>
+                </div>
+            </div>
+
+            <div class="variety-card">
+                <div class="variety-card-top" style="background: linear-gradient(135deg, #ffe4c4, #ffd700);">🟡</div>
+                <div class="variety-card-body">
+                    <h3>Инжирный персик</h3>
+                    <p>Приплюснутая форма, похожая на инжир. Очень сладкий,
+                    почти без кислоты. Мякоть белая, кожица тонкая. Называют
+                    «пончиком».</p>
+                    <span class="variety-tag">Август</span>
+                </div>
+            </div>
+
+            <div class="variety-card">
+                <div class="variety-card-top">🍊</div>
+                <div class="variety-card-body">
+                    <h3>Краснощёкий</h3>
+                    <p>Советский сорт. Крупный, сочный, оранжево-жёлтый
+                    с красным румянцем. Мякоть плотная, отлично подходит
+                    для консервирования и варенья.</p>
+                    <span class="variety-tag">Август–Сентябрь</span>
+                </div>
+            </div>
+
+            <div class="variety-card">
+                <div class="variety-card-top">🟢</div>
+                <div class="variety-card-body">
+                    <h3>Нектарин</h3>
+                    <p>Генетическая разновидность персика без опушения.
+                    Кожица гладкая, блестящая. Вкус насыщеннее, хранится
+                    дольше обычного персика.</p>
+                    <span class="variety-tag">Июль–Август</span>
+                </div>
+            </div>
+
+            <div class="variety-card">
+                <div class="variety-card-top">❤️</div>
+                <div class="variety-card-body">
+                    <h3>Ред Хейвен</h3>
+                    <p>Американский сорт с ярко-красной кожицей и
+                    оранжевой сочной мякотью. Один из самых популярных
+                    в мире для промышленного выращивания.</p>
+                    <span class="variety-tag">Июль</span>
+                </div>
+            </div>
+
+            <div class="variety-card">
+                <div class="variety-card-top">🌸</div>
+                <div class="variety-card-body">
+                    <h3>Ранний Кубань</h3>
+                    <p>Раннеспелый российский сорт. Первые плоды созревают
+                    уже в конце июня. Небольшой, очень сладкий, отлично
+                    переносит транспортировку.</p>
+                    <span class="variety-tag">Июнь–Июль</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== РЕЦЕПТЫ ===== -->
+<section id="recipes">
+    <div class="container">
+        <div class="section-label">Кулинария</div>
+        <h2 class="section-title">Рецепты с персиком</h2>
+        <p class="section-desc">
+            Персик — универсальный фрукт. Его добавляют в десерты,
+            салаты, напитки и даже горячие блюда.
+        </p>
+
+        <div class="recipe-tabs">
+            <button class="recipe-tab active" data-filter="all">Все</button>
+            <button class="recipe-tab" data-filter="dessert">Десерты</button>
+            <button class="recipe-tab" data-filter="drink">Напитки</button>
+            <button class="recipe-tab" data-filter="savory">Основные</button>
+        </div>
+
+        <div class="recipes-grid fade-in">
+            <div class="recipe-card" data-category="dessert">
+                <div class="recipe-card-img" style="background: linear-gradient(135deg, #fff5e6, #ffd9a0);">
+                    🥧
+                </div>
+                <div class="recipe-card-body">
+                    <div class="recipe-meta">
+                        <span>⏱ 45 мин</span>
+                        <span>👤 6 порций</span>
+                        <div class="difficulty">
+                            <span class="filled"></span>
+                            <span class="filled"></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <h3>Персиковый тарт</h3>
+                    <p>Хрустящее песочное тесто с нежным кремом и
+                    свежими дольками персика. Французская классика.</p>
+                    <button class="btn btn-secondary" style="font-size:0.85rem; padding:8px 18px;"
+                        onclick="showRecipe('Персиковый тарт')">Рецепт →</button>
+                </div>
+            </div>
+
+            <div class="recipe-card" data-category="drink">
+                <div class="recipe-card-img" style="background: linear-gradient(135deg, #ffe4c4, #ffcc80);">
+                    🥤
+                </div>
+                <div class="recipe-card-body">
+                    <div class="recipe-meta">
+                        <span>⏱ 5 мин</span>
+                        <span>👤 2 порции</span>
+                        <div class="difficulty">
+                            <span class="filled"></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <h3>Персиковый смузи</h3>
+                    <p>Освежающий смузи из персика, банана и йогурта.
+                    Идеальный летний завтрак за 5 минут.</p>
+                    <button class="btn btn-secondary" style="font-size:0.85rem; padding:8px 18px;"
+                        onclick="showRecipe('Персиковый смузи')">Рецепт →</button>
+                </div>
+            </div>
+
+            <div class="recipe-card" data-category="dessert">
+                <div class="recipe-card-img" style="background: linear-gradient(135deg, #fce4ec, #f8bbd9);">
+                    🍦
+                </div>
+                <div class="recipe-card-body">
+                    <div class="recipe-meta">
+                        <span>⏱ 4 ч</span>
+                        <span>👤 8 порций</span>
+                        <div class="difficulty">
+                            <span class="filled"></span>
+                            <span class="filled"></span>
+                            <span class="filled"></span>
+                        </div>
+                    </div>
+                    <h3>Мороженое из персика</h3>
+                    <p>Натуральное фруктовое мороженое без яиц. Нужны
+                    только персики, сахар и сливки. Освежает в жару.</p>
+                    <button class="btn btn-secondary" style="font-size:0.85rem; padding:8px 18px;"
+                        onclick="showRecipe('Мороженое из персика')">Рецепт →</button>
+                </div>
+            </div>
+
+            <div class="recipe-card" data-category="savory">
+                <div class="recipe-card-img" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">
+                    🥗
+                </div>
+                <div class="recipe-card-body">
+                    <div class="recipe-meta">
+                        <span>⏱ 15 мин</span>
+                        <span>👤 2 порции</span>
+                        <div class="difficulty">
+                            <span class="filled"></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <h3>Салат с персиком и рукколой</h3>
+                    <p>Руккола, моцарелла, дольки персика и бальзамик.
+                    Летний салат с идеальным балансом вкусов.</p>
+                    <button class="btn btn-secondary" style="font-size:0.85rem; padding:8px 18px;"
+                        onclick="showRecipe('Салат с персиком')">Рецепт →</button>
+                </div>
+            </div>
+
+            <div class="recipe-card" data-category="drink">
+                <div class="recipe-card-img" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb);">
+                    🍹
+                </div>
+                <div class="recipe-card-body">
+                    <div class="recipe-meta">
+                        <span>⏱ 10 мин</span>
+                        <span>👤 4 порции</span>
+                        <div class="difficulty">
+                            <span class="filled"></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <h3>Персиковый лимонад</h3>
+                    <p>Домашний лимонад из персика, лимона и мяты.
+                    Никаких консервантов — только свежие фрукты и вода.</p>
+                    <button class="btn btn-secondary" style="font-size:0.85rem; padding:8px 18px;"
+                        onclick="showRecipe('Персиковый лимонад')">Рецепт →</button>
+                </div>
+            </div>
+
+            <div class="recipe-card" data-category="savory">
+                <div class="recipe-card-img" style="background: linear-gradient(135deg, #fff8e1, #ffecb3);">
+                    🍗
+                </div>
+                <div class="recipe-card-body">
+                    <div class="recipe-meta">
+                        <span>⏱ 1 ч</span>
+                        <span>👤 4 порции</span>
+                        <div class="difficulty">
+                            <span class="filled"></span>
+                            <span class="filled"></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <h3>Курица с персиками</h3>
+                    <p>Запечённая курица в персиковой глазури с
+                    розмарином. Карамелизованные персики дают
+                    изумительную сладость.</p>
+                    <button class="btn btn-secondary" style="font-size:0.85rem; padding:8px 18px;"
+                        onclick="showRecipe('Курица с персиками')">Рецепт →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ПОЛЬЗА ===== -->
+<section id="benefits">
+    <div class="container">
+        <div class="section-label">Здоровье</div>
+        <h2 class="section-title">Польза персика</h2>
+        <p class="section-desc">
+            Персик не только вкусный, но и очень полезный. Вот что
+            происходит, когда вы едите персик регулярно.
+        </p>
+
+        <div class="benefits-grid fade-in">
+            <div class="benefit-card">
+                <div class="benefit-icon-circle">👁️</div>
+                <h3>Зрение</h3>
+                <p>Бета-каротин и витамин А защищают сетчатку
+                глаза и снижают риск катаракты и возрастной
+                дегенерации жёлтого пятна.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon-circle">🛡️</div>
+                <h3>Иммунитет</h3>
+                <p>Витамин C стимулирует выработку антител
+                и помогает организму бороться с инфекциями
+                и воспалениями.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon-circle">🫀</div>
+                <h3>Сердце</h3>
+                <p>Калий и клетчатка снижают артериальное
+                давление и уровень плохого холестерина,
+                укрепляя сердечно-сосудистую систему.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon-circle">🧠</div>
+                <h3>Мозг</h3>
+                <p>Антиоксиданты полифенолы защищают
+                нейроны от окислительного стресса и
+                поддерживают когнитивные функции.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon-circle">🫁</div>
+                <h3>Пищеварение</h3>
+                <p>Растворимая и нерастворимая клетчатка
+                нормализует работу кишечника и питает
+                полезные кишечные бактерии.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon-circle">✨</div>
+                <h3>Кожа</h3>
+                <p>Витамины C и E стимулируют выработку
+                коллагена, замедляют старение кожи и
+                придают ей здоровое сияние.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon-circle">⚖️</div>
+                <h3>Вес</h3>
+                <p>Всего 39 ккал на 100 г и 88% воды.
+                Персик отлично насыщает при минимальной
+                калорийности — идеально для диеты.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon-circle">💪</div>
+                <h3>Мышцы</h3>
+                <p>Магний и калий уменьшают мышечные
+                судороги, ускоряют восстановление
+                после физических нагрузок.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== КАЛЬКУЛЯТОР ===== -->
+<section id="calculator">
+    <div class="container">
+        <div class="section-label">Инструмент</div>
+        <h2 class="section-title">Калькулятор персика</h2>
+        <p class="section-desc">
+            Узнайте сколько питательных веществ вы получите, съедая
+            определённое количество персиков.
+        </p>
+
+        <div class="calc-wrapper fade-in">
+            <div class="calc-title">🍑 Подбери свою порцию</div>
+
+            <div class="calc-row">
+                <label>
+                    Количество персиков:
+                    <span class="calc-value" id="peachCount">1</span>
+                </label>
+                <input type="range" id="peachSlider" min="1" max="10" value="1"
+                    oninput="updateCalc()">
+            </div>
+
+            <div class="calc-row">
+                <label>
+                    Средний вес персика (г):
+                    <span class="calc-value" id="peachWeight">150</span> г
+                </label>
+                <input type="range" id="weightSlider" min="80" max="300" value="150"
+                    oninput="updateCalc()">
+            </div>
+
+            <div class="calc-result">
+                <h4>📊 Вы получите:</h4>
+                <div class="calc-result-grid">
+                    <div class="calc-result-item">
+                        <span class="val" id="calcKcal">59</span>
+                        <div class="lbl">Калорий</div>
+                    </div>
+                    <div class="calc-result-item">
+                        <span class="val" id="calcWater">133 мл</span>
+                        <div class="lbl">Воды</div>
+                    </div>
+                    <div class="calc-result-item">
+                        <span class="val" id="calcVitC">9.9 мг</span>
+                        <div class="lbl">Витамин C</div>
+                    </div>
+                    <div class="calc-result-item">
+                        <span class="val" id="calcFiber">2.3 г</span>
+                        <div class="lbl">Клетчатка</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== СЕЗОН ===== -->
+<section id="season">
+    <div class="container">
+        <div class="section-label">Сезонность</div>
+        <h2 class="section-title">Когда покупать персик?</h2>
+        <p class="section-desc">
+            Сезон персиков в России длится с июня по сентябрь.
+            Пик — июль и август.
+        </p>
+
+        <div class="months-grid fade-in">
+            <div class="month-item">
+                <div class="month-name">Янв</div>
+                <div class="month-bar"></div>
+            </div>
+            <div class="month-item">
+                <div class="month-name">Фев</div>
+                <div class="month-bar"></div>
+            </div>
+            <div class="month-item">
+                <div class="month-name">Мар</div>
+                <div class="month-bar"></div>
+            </div>
+            <div class="month-item">
+                <div class="month-name">Апр</div>
+                <div class="month-bar"></div>
+            </div>
+            <div class="month-item">
+                <div class="month-name">Май</div>
+                <div class="month-bar"></div>
+            </div>
+            <div class="month-item">
+                <div class="month-name">Июн</div>
+                <div class="month-bar semi"></div>
+            </div>
+            <div class="month-item">
+                <div class="month-name">Июл</div>
+                <div class="month-bar active"></div>
+            </div>
+            <div class="month-item">
+                <div class="month-name">Авг</div>
+                <div class="month-bar active"></div>
+            </div>
+            <div class="month-item">
+                <div class="month-name">Сен</div>
+                <div class="month-bar semi"></div>
+            </div>
+            <div class="month-item">
+                <div class="month-name">Окт</div>
+                <div class="month-bar"></div>
+            </div>
+            <div class="month-item">
+                <div class="month-name">Ноя</div>
+                <div class="month-bar"></div>
+            </div>
+            <div class="month-item">
+                <div class="month-name">Дек</div>
+                <div class="month-bar"></div>
+            </div>
+        </div>
+
+        <div class="season-tip fade-in">
+            <div class="season-tip-item">
+                <div class="tip-icon">👃</div>
+                <div class="tip-content">
+                    <strong>Нюхайте</strong>
+                    <p>Спелый персик должен пахнуть насыщенно
+                    и сладко даже у хвостика. Нет запаха —
+                    нет вкуса.</p>
+                </div>
+            </div>
+            <div class="season-tip-item">
+                <div class="tip-icon">✋</div>
+                <div class="tip-content">
+                    <strong>Трогайте</strong>
+                    <p>Слегка надавите у основания: спелый
+                    персик чуть поддастся. Твёрдый как камень —
+                    ещё не готов.</p>
+                </div>
+            </div>
+            <div class="season-tip-item">
+                <div class="tip-icon">🎨</div>
+                <div class="tip-content">
+                    <strong>Смотрите</strong>
+                    <p>Ищите насыщенный оранжевый или жёлтый
+                    фон. Зелёный цвет говорит о том, что персик
+                    сорвали раньше времени.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ВИКТОРИНА ===== -->
+<section id="quiz">
+    <div class="container">
+        <div class="section-label">Проверь себя</div>
+        <h2 class="section-title">Викторина о персике</h2>
+        <p class="section-desc">5 вопросов. Ты настоящий знаток персиков?</p>
+
+        <div class="quiz-wrapper">
+            <div class="quiz-card">
+                <div class="quiz-progress" id="quizProgress"></div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div class="quiz-nav">
+                    <span class="quiz-counter" id="quizCounter"></span>
+                    <button class="btn btn-primary" id="quizNext"
+                        style="display:none;" onclick="nextQuestion()">
+                        Далее →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ПОДПИСКА ===== -->
+<section id="subscribe">
+    <div class="container">
+        <h2>🍑 Получай рецепты каждую неделю</h2>
+        <p>Подпишись на рассылку и получай лучшие рецепты
+        с персиком прямо на почту!</p>
+        <div class="subscribe-form">
+            <input type="email" id="emailInput"
+                placeholder="Введи свою почту...">
+            <button onclick="handleSubscribe()">Подписаться</button>
+        </div>
+        <div class="subscribe-msg" id="subscribeMsg"></div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="logo">🍑 Персик</div>
+            <p>Сайт о самом вкусном летнем фрукте.
+            Здесь собрано всё: история, состав,
+            рецепты и советы по выбору.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Разделы</h4>
+            <ul>
+                <li><a href="#about">О персике</a></li>
+                <li><a href="#nutrition">Состав</a></li>
+                <li><a href="#varieties">Сорта</a></li>
+                <li><a href="#recipes">Рецепты</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Полезное</h4>
+            <ul>
+                <li><a href="#benefits">Польза</a></li>
+                <li><a href="#calculator">Калькулятор</a></li>
+                <li><a href="#season">Сезон</a></li>
+                <li><a href="#quiz">Викторина</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Факты</h4>
+            <ul>
+                <li><a href="#">3000 лет истории</a></li>
+                <li><a href="#">700+ сортов</a></li>
+                <li><a href="#">39 ккал / 100 г</a></li>
+                <li><a href="#">Из Китая</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2024 Персик — Всё о персике</span>
+        <span>🍑 Сделано с любовью к персикам</span>
+    </div>
+</footer>
+
+<!-- Кнопка наверх -->
+<button id="toTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<script>
+    // ===== БУРГЕР-МЕНЮ =====
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+
+    burger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+        });
+    });
+
+    // ===== ШАПКА ПРИ СКРОЛЛЕ =====
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('header');
+        const toTop = document.getElementById('toTop');
+
+        if (window.scrollY > 60) {
+            header.classList.add('scrolled');
+            toTop.classList.add('visible');
+        } else {
+            header.classList.remove('scrolled');
+            toTop.classList.remove('visible');
+        }
+    });
+
+    // ===== АНИМАЦИЯ ПОЯВЛЕНИЯ =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+    });
+
+    // ===== ПРОГРЕСС-БАРЫ =====
+    const barObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.progress-fill').forEach(bar => {
+                    bar.style.width = bar.dataset.width + '%';
+                });
+                barObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+
+    const nutritionSection = document.querySelector('#nutrition');
+    if (nutritionSection) barObserver.observe(nutritionSection);
+
+    // ===== СЧЁТЧИКИ ЧИСЕЛ =====
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('[data-target]').forEach(counter => {
+                    const target = +counter.dataset.target;
+                    const duration = 1500;
+                    const step = target / (duration / 16);
+                    let current = 0;
+
+                    const update = () => {
+                        current = Math.min(current + step, target);
+                        counter.textContent = Math.floor(current).toLocaleString('ru');
+                        if (current < target) requestAnimationFrame(update);
+                    };
+                    requestAnimationFrame(update);
+                });
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    const statsBar = document.querySelector('.stats-bar');
+    if (statsBar) counterObserver.observe(statsBar);
+
+    // ===== ФИЛЬТР РЕЦЕПТОВ =====
+    document.querySelectorAll('.recipe-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.recipe-tab').forEach(t =>
+                t.classList.remove('active'));
+            tab.classList.add('active');
+
+            const filter = tab.dataset.filter;
+
+            document.querySelectorAll('.recipe-card').forEach(card => {
+                const match = filter === 'all' || card.dataset.category === filter;
+                card.style.display = match ? 'block' : 'none';
+            });
+        });
+    });
+
+    // ===== ПОКАЗ РЕЦЕПТА =====
+    function showRecipe(name) {
+        const recipes = {
+            'Персиковый тарт': `🥧 ПЕРСИКОВЫЙ ТАРТ\n\nИнгредиенты:\n• 200 г муки\n• 100 г масла\n• 3 персика\n• 200 мл сливок\n• 2 яйца\n• 80 г сахара\n\nПриготовление:\n1. Замесить песочное тесто\n2. Выпечь корж 15 мин при 180°C\n3. Взбить сливки с яйцами и сахаром\n4. Нарезать персики дольками\n5. Выложить крем и персики\n6. Запечь 25 мин. Bon appétit!`,
+            'Персиковый смузи': `🥤 ПЕРСИКОВЫЙ СМУЗИ\n\nИнгредиенты:\n• 2 персика\n• 1 банан\n• 150 мл йогурта\n• 1 ст.л. мёда\n• Лёд по вкусу\n\nПриготовление:\n1. Очистить персики и банан\n2. Сложить всё в блендер\n3. Добавить йогурт, мёд, лёд\n4. Взбить до однородности\n5. Разлить по стаканам и подавать!`,
+            'Мороженое из персика': `🍦 ПЕРСИКОВОЕ МОРОЖЕНОЕ\n\nИнгредиенты:\n• 500 г персиков\n• 200 мл сливок 33%\n• 80 г сахара\n• Сок 0.5 лимона\n\nПриготовление:\n1. Пюрировать персики с сахаром\n2. Добавить лимонный сок\n3. Взбить сливки до пиков\n4. Смешать с пюре\n5. Заморозить 4 часа, помешивая каждый час`,
+            'Салат с персиком': `🥗 САЛАТ С ПЕРСИКОМ\n\nИнгредиенты:\n• Руккола 80 г\n• 2 персика\n• Моцарелла 150 г\n• Бальзамик 2 ст.л.\n• Оливковое масло 3 ст.л.\n• Мёд 1 ч.л.\n\nПриготовление:\n1. Выложить рукколу на тарелку\n2. Нарезать персики и моцареллу\n3. Разложить сверху\n4. Смешать заправку и полить`,
+            'Персиковый лимонад': `🍹 ПЕРСИКОВЫЙ ЛИМОНАД\n\nИнгредиенты:\n• 4 персика\n• 2 лимона\n• 1 л воды\n• 80 г сахара\n• Мята\n\nПриготовление:\n1. Сварить сироп из воды и сахара\n2. Выжать лимоны\n3. Взбить персики в пюре\n4. Смешать всё вместе\n5. Добавить лёд и мяту. Подавать!`,
+            'Курица с персиками': `🍗 КУРИЦА С ПЕРСИКАМИ\n\nИнгредиенты:\n• 4 куриных бедра\n• 3 персика\n• Мёд 3 ст.л.\n• Горчица 1 ст.л.\n• Розмарин, соль, перец\n\nПриготовление:\n1. Замариновать курицу (мёд, горчица, соль, перец)\n2. Запекать 30 мин при 190°C\n3. Добавить персики\n4. Ещё 20 мин до золотистости`
+        };
+
+        alert(recipes[name] || 'Рецепт скоро появится! 🍑');
+    }
+
+    // ===== КАЛЬКУЛЯТОР =====
+    function updateCalc() {
+        const count = +document.getElementById('peachSlider').value;
+        const weight = +document.getElementById('weightSlider').value;
+        const total = count * weight;
+
+        document.getElementById('peachCount').textContent = count;
+        document.getElementById('peachWeight').textContent = weight;
+        document.getElementById('calcKcal').textContent =
+            Math.round(total * 0.39);
+        document.getElementById('calcWater').textContent =
+            Math.round(total * 0.889) + ' мл';
+        document.getElementById('calcVitC').textContent =
+            (total * 0.066).toFixed(1) + ' мг';
+        document.getElementById('calcFiber').textContent =
+            (total * 0.015).toFixed(1) + ' г';
+    }
+
+    // ===== ВИКТОРИНА =====
+    const questions = [
+        {
+            q: '🌍 Откуда родом персик?',
+            options: ['Персия (Иран)', 'Китай', 'Индия', 'Греция'],
+            correct: 1,
+            fact: 'Персик родом из Китая, провинции Шэньси. Персия была лишь транзитной страной на пути в Европу.'
+        },
+        {
+            q: '⚡ Сколько калорий содержит 100 г свежего персика?',
+            options: ['19 ккал', '39 ккал', '59 ккал', '89 ккал'],
+            correct: 1,
+            fact: 'Всего 39 ккал! Персик — один из самых низкокалорийных и при этом сытных фруктов.'
+        },
+        {
+            q: '🧬 К какому семейству относится персик?',
+            options: ['Цитрусовые', 'Тыквенные', 'Розоцветные', 'Манговые'],
+            correct: 2,
+            fact: 'Персик принадлежит семейству Розоцветных (Rosaceae). Его ближайшие родственники — слива, вишня и миндаль.'
+        },
+        {
+            q: '🍑 Что такое нектарин?',
+            options: [
+                'Гибрид персика и сливы',
+                'Персик без опушения (кожица)',
+                'Незрелый персик',
+                'Персик без косточки'
+            ],
+            correct: 1,
+            fact: 'Нектарин — это разновидность персика с гладкой кожицей без ворсинок. Это результат природной мутации.'
+        },
+        {
+            q: '📅 Когда пик сезона персиков в России?',
+            options: ['Май–Июнь', 'Июль–Август', 'Сентябрь–Октябрь', 'Круглый год'],
+            correct: 1,
+            fact: 'Пик сезона — июль и август. Именно в это время персики самые сочные, ароматные и полезные.'
+        }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    function buildQuiz() {
+        const progress = document.getElementById('quizProgress');
+        progress.innerHTML = questions.map((_, i) =>
+            `<div class="quiz-dot ${i < currentQ ? 'done' : ''}"></div>`
+        ).join('');
+
+        const q = questions[currentQ];
+        document.getElementById('quizQuestion').textContent = q.q;
+        document.getElementById('quizCounter').textContent =
+            `Вопрос ${currentQ + 1} из ${questions.length}`;
+
+        const optionsEl = document.getElementById('quizOptions');
+        optionsEl.innerHTML = q.options.map((opt, i) =>
+            `<button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>`
+        ).join('');
+
+        document.getElementById('quizFeedback').classList.remove('show');
+        document.getElementById('quizNext').style.display = 'none';
+        answered = false;
+    }
+
+    function answerQuiz(index) {
+        if (answered) return;
+        answered = true;
+
+        const q = questions[currentQ];
+        const options = document.querySelectorAll('.quiz-option');
+        const feedback = document.getElementById('quizFeedback');
+
+        options[q.correct].classList.add('correct');
+
+        if (index === q.correct) {
+            score++;
+            feedback.className = 'quiz-feedback show good';
+            feedback.textContent = '✅ Верно! ' + q.fact;
+        } else {
+            options[index].classList.add('wrong');
+            feedback.className = 'quiz-feedback show bad';
+            feedback.textContent = '❌ Неверно. ' + q.fact;
+        }
+
+        const nextBtn = document.getElementById('quizNext');
+        nextBtn.style.display = 'inline-flex';
+
+        if (currentQ === questions.length - 1) {
+            nextBtn.textContent = 'Результат 🏆';
+        }
+    }
+
+    function nextQuestion() {
+        currentQ++;
+
+        if (currentQ >= questions.length) {
+            showResult();
+        } else {
+            buildQuiz();
+        }
+    }
+
+    function showResult() {
+        const percent = Math.round((score / questions.length) * 100);
+        let emoji = percent >= 80 ? '🏆' : percent >= 60 ? '🎉' : '📚';
+        let msg = percent >= 80
+            ? 'Отлично! Ты настоящий знаток персиков!'
+            : percent >= 60
+            ? 'Хороший результат! Ты много знаешь о персиках.'
+            : 'Неплохо! Почитай наш сайт и узнаешь ещё больше.';
+
+        document.querySelector('.quiz-card').innerHTML = `
+            <div style="text-align:center; padding: 20px 0;">
+                <div style="font-size:4rem; margin-bottom:20px;">${emoji}</div>
+                <h3 style="font-size:1.5rem; margin-bottom:10px;">
+                    ${score} из ${questions.length} правильных
+                </h3>
+                <p style="color:var(--text-light); margin-bottom:24px; font-size:1.05rem;">
+                    ${msg}
+                </p>
+                <div style="font-size:3rem; font-weight:900; color:var(--peach-dark);
+                    margin-bottom:24px;">
+                    ${percent}%
+                </div>
+                <button class="btn btn-primary" onclick="restartQuiz()">
+                    Пройти ещё раз
+                </button>
+            </div>
+        `;
+    }
+
+    function restartQuiz() {
+        currentQ = 0;
+        score = 0;
+
+        document.querySelector('.quiz-card').innerHTML = `
+            <div class="quiz-progress" id="quizProgress"></div>
+            <div class="quiz-question" id="quizQuestion"></div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+            <div class="quiz-nav">
+                <span class="quiz-counter" id="quizCounter"></span>
+                <button class="btn btn-primary" id="quizNext"
+                    style="display:none;" onclick="nextQuestion()">
+                    Далее →
+                </button>
+            </div>
+        `;
+        buildQuiz();
+    }
+
+    // ===== ПОДПИСКА =====
+    function handleSubscribe() {
+        const email = document.getElementById('emailInput').value.trim();
+        const msg = document.getElementById('subscribeMsg');
+
+        if (!email || !email.includes('@')) {
+            msg.textContent = '❌ Введите корректный email';
+            return;
+        }
+
+        msg.textContent = '🍑 Спасибо! Ты подписался на персиковую рассылку!';
+        document.getElementById('emailInput').value = '';
+
+        setTimeout(() => { msg.textContent = ''; }, 4000);
+    }
+
+    // Подписка по нажатию Enter
+    document.getElementById('emailInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleSubscribe();
+    });
+
+    // ===== ЗАПУСК =====
+    buildQuiz();
+    updateCalc();
+</script>
+</body>
+</html>
